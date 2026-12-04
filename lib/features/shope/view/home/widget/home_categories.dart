@@ -20,10 +20,15 @@ class HomeCategories extends StatelessWidget {
             itemCount: state.categories.length,
             itemBuilder: (_, index) {
               final category = state.categories[index];
+
+              final String categoryImage = category.image.isNotEmpty
+                  ? category.image.first
+                  : "assets/icons/esh.png";
+
+              debugPrint('CATEGORY ${category.name}: ${category.image}');
+
               return CircularImageText(
-                image: category.image.isNotEmpty
-                    ? category.image.first
-                    : "assets/icons/esh.png",
+                image: categoryImage,
                 title: category.name,
                 onTap: () {
                   Navigator.push(

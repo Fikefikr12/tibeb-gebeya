@@ -8,24 +8,25 @@ import 'package:image_picker/image_picker.dart';
 
 class UserService {
   static String get baseUrl {
-    // return 'https://ecommerce-backend-4lg4.onrender.com/api';
+    return 'https://ecommerce-backend-4lg4.onrender.com/api';
+
     /// Flutter Web /chrome
-    if (kIsWeb) {
-      return 'http://localhost:3000/api';
-    }
+    // if (kIsWeb) {
+    //   return 'http://localhost:3000/api';
+    // }
 
-    /// Android Emulator
-    if (Platform.isAndroid) {
-      return 'http://192.168.100.210:3000/api';
-    }
+    // /// Android Emulator
+    // if (Platform.isAndroid) {
+    //   return 'http://192.168.0.117:3000/api';
+    // }
 
-    /// iOS Simulator
-    if (Platform.isIOS) {
-      return 'http://localhost:3000/api';
-    }
+    // /// iOS Simulator
+    // if (Platform.isIOS) {
+    //   return 'http://localhost:3000/api';
+    // }
 
-    /// Physical Device
-    return 'http://192.168.100.210:3000/api';
+    // /// Physical Device
+    // return 'http://192.168.0.117:3000/api';
   }
 
   Future<User> createUser(User user, List<XFile>? imageFiles) async {
@@ -173,7 +174,7 @@ class UserService {
         Uri.parse('$baseUrl/users/$id'),
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer$token',
+          'Authorization': 'Bearer $token',
         },
       );
 

@@ -1,3 +1,4 @@
+import 'package:ecommerce_frontend/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class LoginHeader extends StatelessWidget {
@@ -14,7 +15,7 @@ class LoginHeader extends StatelessWidget {
           image: AssetImage("assets/logos/el.png"),
         ),
         Text(
-          "Welcome Back, ",
+          context.l10n.welcomeBack,
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: Colors.black,
@@ -22,7 +23,7 @@ class LoginHeader extends StatelessWidget {
           ),
         ),
         Text(
-          "Discover limitless  choises and unMatched Convenience",
+          context.l10n.discoverlimitlesschoisesandunMatchedConvenience,
           style: TextStyle(color: Colors.black, fontSize: 16),
         ),
         SizedBox(height: 20),

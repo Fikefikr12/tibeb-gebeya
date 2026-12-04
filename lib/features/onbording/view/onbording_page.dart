@@ -1,3 +1,4 @@
+import 'package:ecommerce_frontend/core/l10n/generated/app_localizations.dart';
 import 'package:ecommerce_frontend/features/login/views/login_page.dart';
 import 'package:ecommerce_frontend/features/onbording/bloc/onbording_bloc.dart';
 import 'package:ecommerce_frontend/features/onbording/bloc/onbording_event.dart';
@@ -53,7 +54,7 @@ class _OnbordingPageState extends State<OnbordingPage> {
                         PageChangedEvent(index),
                       );
                     },
-                    children: const [
+                    children: [
                       ReusableOnbording(
                         image: "assets/images/onbording/e2.jpg",
                         title: "Choose your Product",

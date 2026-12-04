@@ -1,3 +1,4 @@
+import 'package:ecommerce_frontend/core/l10n/l10n.dart';
 import 'package:ecommerce_frontend/core/service/auth_service.dart';
 import 'package:ecommerce_frontend/core/util/validators/validation.dart';
 import 'package:ecommerce_frontend/features/signup/view/verify_email_page.dart';
@@ -27,7 +28,7 @@ class _SignUpFormState extends State<SignUpForm> {
             expands: false,
             decoration: InputDecoration(
               prefixIcon: Icon(Icons.person),
-              labelText: "Full Name",
+              labelText: context.l10n.fullName,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -42,7 +43,7 @@ class _SignUpFormState extends State<SignUpForm> {
             expands: false,
             decoration: InputDecoration(
               prefixIcon: Icon(Icons.class_),
-              labelText: "Username",
+              labelText: context.l10n.username,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -55,7 +56,7 @@ class _SignUpFormState extends State<SignUpForm> {
             expands: false,
             decoration: InputDecoration(
               prefixIcon: Icon(Icons.email),
-              labelText: "email",
+              labelText: context.l10n.email,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -68,7 +69,7 @@ class _SignUpFormState extends State<SignUpForm> {
             expands: false,
             decoration: InputDecoration(
               prefixIcon: Icon(Icons.phone),
-              labelText: "Phone Number",
+              labelText: context.l10n.phoneNumber,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -93,7 +94,7 @@ class _SignUpFormState extends State<SignUpForm> {
                   });
                 },
               ),
-              labelText: "Password",
+              labelText: context.l10n.password,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -118,7 +119,7 @@ class _SignUpFormState extends State<SignUpForm> {
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-              child: Text("Create Account"),
+              child: Text(context.l10n.createAccount),
             ),
           ),
         ],

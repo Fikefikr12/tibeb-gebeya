@@ -35,7 +35,7 @@ class SocialButtons extends StatelessWidget {
                 );
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Google sign -in failed")),
+                  SnackBar(content: Text("Google sign in failed")),
                 );
               }
             },

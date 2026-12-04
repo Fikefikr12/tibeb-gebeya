@@ -22,7 +22,7 @@ class CategoryModel {
     return CategoryModel(
       id: json['_id'] ?? '',
       name: json['name'] ?? '',
-      image: List<String>.from(json['image'] ?? []),
+      image: json['image'] != null ? List<String>.from(json['image']) : [],
       description: json['description'] ?? '',
       isActive: json['isActive'] ?? true,
       createdAt: json['createdAt'] != null

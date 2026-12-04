@@ -38,10 +38,22 @@ class CircularImageText extends StatelessWidget {
                   ? Image.network(
                       image,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) =>
-                          const Icon(Icons.image_not_supported),
+                      errorBuilder: (context, error, StackTrace) {
+                        debugPrint('❌ CATEGORY IMAGE ERROR: $error');
+                        debugPrint('❌ CATEGORY IMAGE URL: $image');
+                        return const Icon(Icons.image_not_supported);
+                      },
                     )
-                  : Image.asset(image, fit: BoxFit.cover),
+                  : Image.asset(
+                      image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        debugPrint('❌ ASSET IMAGE ERROR: $error');
+                        debugPrint('❌ ASSET IMAGE PATH: $image');
+
+                        return const Icon(Icons.image_not_supported);
+                      },
+                    ),
             ),
 
             const SizedBox(height: 3),

@@ -1,3 +1,4 @@
+import 'package:ecommerce_frontend/core/l10n/l10n.dart';
 import 'package:ecommerce_frontend/core/service/auth_service.dart';
 import 'package:ecommerce_frontend/core/util/validators/validation.dart';
 import 'package:ecommerce_frontend/features/forgetpassword/view/forget_password_page.dart';
@@ -29,7 +30,7 @@ class _LoginFormState extends State<LoginForm> {
               controller: authService.email,
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.email),
-                labelText: "enter your email",
+                labelText: context.l10n.enteryourEmail,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -52,7 +53,7 @@ class _LoginFormState extends State<LoginForm> {
                     isObsecured ? Icons.visibility_off : Icons.visibility,
                   ),
                 ),
-                labelText: "enter your password",
+                labelText: context.l10n.enteryourpassword,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -67,7 +68,7 @@ class _LoginFormState extends State<LoginForm> {
                 Row(
                   children: [
                     Checkbox(value: true, onChanged: (value) {}),
-                    Text("Remember Me"),
+                    Text(context.l10n.rememberMe),
                   ],
                 ),
                 TextButton(
@@ -79,7 +80,7 @@ class _LoginFormState extends State<LoginForm> {
                       ),
                     );
                   },
-                  child: Text("Forget PassWord"),
+                  child: Text(context.l10n.forgetPassWord),
                 ),
               ],
             ),
@@ -98,7 +99,7 @@ class _LoginFormState extends State<LoginForm> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: Text("Sign in"),
+                child: Text(context.l10n.signin),
               ),
             ),
             SizedBox(height: 20),
@@ -116,7 +117,7 @@ class _LoginFormState extends State<LoginForm> {
                     MaterialPageRoute(builder: (context) => SignUpPage()),
                   );
                 },
-                child: Text("Create Account"),
+                child: Text(context.l10n.createAccount),
               ),
             ),
           ],

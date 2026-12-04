@@ -1,3 +1,4 @@
+import 'package:ecommerce_frontend/core/l10n/l10n.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/circular_image_text.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/image_slider.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/product_card_vertical.dart';
@@ -77,7 +78,7 @@ class _HomePageState extends State<HomePage> {
 
                       // SizedBox(height: 30),
                       SearchContainer(
-                        text: "Search in store",
+                        text: context.l10n.searchInStore,
                         showBorder: false,
                       ),
                       SizedBox(height: 15),
@@ -87,7 +88,7 @@ class _HomePageState extends State<HomePage> {
                         child: Column(
                           children: [
                             SectionHeader(
-                              title: "Popular Catagories",
+                              title: context.l10n.popularCategories,
                               ShowActionButton: false,
                               textColor: Colors.white,
                             ),
@@ -112,7 +113,7 @@ class _HomePageState extends State<HomePage> {
                       SizedBox(height: 15),
 
                       SectionHeader(
-                        title: "Popular Products",
+                        title: context.l10n.popularProducts,
                         onPressed: () {
                           Navigator.push(
                             context,

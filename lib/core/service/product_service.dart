@@ -14,24 +14,24 @@ import 'package:image_picker/image_picker.dart';
 
 class ProductService {
   static String get baseUrl {
-    // return 'https://ecommerce-backend-4lg4.onrender.com/api';
+    return 'https://ecommerce-backend-4lg4.onrender.com/api';
 
-    if (kIsWeb) {
-      return 'http://localhost:3000/api';
-    }
+    // if (kIsWeb) {
+    //   return 'http://localhost:3000/api';
+    // }
 
-    /// Android Emulator
-    if (Platform.isAndroid) {
-      return 'http://192.168.0.117:3000/api';
-    }
+    // /// Android Emulator
+    // if (Platform.isAndroid) {
+    //   return 'http://192.168.0.117:3000/api';
+    // }
 
-    /// iOS Simulator
-    if (Platform.isIOS) {
-      return 'http://localhost:3000/api';
-    }
+    // /// iOS Simulator
+    // if (Platform.isIOS) {
+    //   return 'http://localhost:3000/api';
+    // }
 
-    /// Physical Device
-    return 'http://192.168.0.117:3000/api';
+    // /// Physical Device
+    // return 'http://192.168.0.117:3000/api';
   }
 
   Future<Product> createProduct(Product product, XFile? imageFile) async {
@@ -320,6 +320,10 @@ class ProductService {
         Uri.parse('$baseUrl/category'),
         headers: {"Content-Type": "application/json"},
       );
+
+      debugPrint('CATEGORY STATUS: ${response.statusCode}');
+      debugPrint('CATEGORY RESPONSE: ${response.body}');
+
       final data = jsonDecode(response.body);
       if (response.statusCode == 200) {
         return List<CategoryModel>.from(
@@ -329,6 +333,8 @@ class ProductService {
         throw Exception(data['message'] ?? 'Failed to load categories');
       }
     } catch (e) {
+      debugPrint('CATEGORY ERROR: $e');
+
       throw Exception(e.toString());
     }
   }

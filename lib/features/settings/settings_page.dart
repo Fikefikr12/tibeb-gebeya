@@ -1,6 +1,7 @@
 import 'package:ecommerce_frontend/core/util/common/widgets/custom_appbar.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/section_header.dart';
 import 'package:ecommerce_frontend/core/util/constants/app.colors.dart';
+import 'package:ecommerce_frontend/features/settings/widgets/language_page.dart';
 import 'package:ecommerce_frontend/features/settings/widgets/setting_menu_tile.dart';
 import 'package:ecommerce_frontend/features/settings/widgets/user_profile_tile.dart';
 import 'package:ecommerce_frontend/features/shope/view/address/address_page.dart';
@@ -103,7 +104,19 @@ class SettingsPage extends StatelessWidget {
                   SizedBox(height: 32),
 
                   SectionHeader(title: "App settings", ShowActionButton: false),
+
                   SizedBox(height: 16),
+                  SettingMenuTile(
+                    title: "Language ",
+                    subtitle: "Select language to you can understand",
+                    icon: Icons.language,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => LanguagePage()),
+                      );
+                    },
+                  ),
                   SettingMenuTile(
                     title: "Load Data",
                     subtitle: "Upload Data your cloud Firebase",

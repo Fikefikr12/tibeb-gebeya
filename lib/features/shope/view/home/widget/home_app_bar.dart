@@ -1,3 +1,4 @@
+import 'package:ecommerce_frontend/core/l10n/l10n.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/custom_appbar.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_bloc.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_state.dart';
@@ -21,12 +22,12 @@ class HomeAppBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Good day for shopping ",
+                context.l10n.goodDayForShopping,
                 style: TextStyle(fontSize: 12, color: Colors.white),
               ),
               SizedBox(height: 5),
               Text(
-                state.currentUser?.name ?? 'Guest',
+                state.currentUser?.name ?? context.l10n.guest,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
