@@ -9,13 +9,14 @@ class OnbordingBloc extends Bloc<OnboardingEvent,OnboardingState>{
      on<NextPageEvent>(nextPageEvent);
      on<SkipEvent>(skipEvent);
   }
-
+ /// page change
    Future<void> pageChangedEvent(PageChangedEvent event,
     Emitter<OnboardingState>emit)async{
      
     emit(OnboardingState(currentIndex: event.index));
     }
-     Future<void> nextPageEvent(NextPageEvent event,
+    /// next page
+    Future<void> nextPageEvent(NextPageEvent event,
     Emitter<OnboardingState>emit)async{
       if(state.currentIndex < 2){
     emit(OnboardingState(currentIndex: state.currentIndex + 1));
@@ -23,6 +24,7 @@ class OnbordingBloc extends Bloc<OnboardingEvent,OnboardingState>{
         emit( OnboardingState(currentIndex: 2,isCompleted: true));
       }
     }
+    /// skip
   Future<void> skipEvent(SkipEvent event,
     Emitter<OnboardingState>emit)async{
      

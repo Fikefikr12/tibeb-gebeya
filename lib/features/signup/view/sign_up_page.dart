@@ -1,3 +1,4 @@
+import 'package:ecommerce_frontend/core/l10n/l10n.dart';
 import 'package:ecommerce_frontend/features/login/widget/login_form_divider.dart';
 import 'package:ecommerce_frontend/features/login/widget/social_buttons.dart';
 import 'package:ecommerce_frontend/features/signup/widget/sign_up_form.dart';
@@ -22,13 +23,13 @@ class _SignUpPageState extends State<SignUpPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Let's Create Account",
+                context.l10n.letsCreateAccount,
                 style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 30),
               SignUpForm(),
               SizedBox(height: 15),
-              LoginFormDivider(dividerText: "Or Sign Up with"),
+              LoginFormDivider(dividerText: context.l10n.orSignUpWith),
               SizedBox(height: 15),
               SocialButtons(),
             ],
@@ -38,5 +39,3 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 }
-
-

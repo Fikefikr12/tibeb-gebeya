@@ -1,9 +1,11 @@
 import 'package:ecommerce_frontend/core/util/common/widgets/custom_appbar.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/section_header.dart';
 import 'package:ecommerce_frontend/core/util/constants/app.colors.dart';
+import 'package:ecommerce_frontend/features/settings/widgets/language_page.dart';
 import 'package:ecommerce_frontend/features/settings/widgets/setting_menu_tile.dart';
 import 'package:ecommerce_frontend/features/settings/widgets/user_profile_tile.dart';
 import 'package:ecommerce_frontend/features/shope/view/address/address_page.dart';
+import 'package:ecommerce_frontend/features/shope/view/loadData/load_data_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/order/order_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/profile/profile_page.dart';
 import 'package:ecommerce_frontend/features/shope/widgets/header_container.dart';
@@ -32,7 +34,10 @@ class SettingsPage extends StatelessWidget {
 
                   UserProfileTile(
                     onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context)=>ProfilePage()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => ProfilePage()),
+                      );
                     },
                   ),
                   SizedBox(height: 32),
@@ -53,8 +58,11 @@ class SettingsPage extends StatelessWidget {
                     title: "My Addresses",
                     subtitle: "Set Shopping delivery Address",
                     icon: Icons.home,
-                    onTap: (){
-                       Navigator.push(context, MaterialPageRoute(builder: (context)=>AddressPage()));
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => AddressPage()),
+                      );
                     },
                   ),
                   SettingMenuTile(
@@ -66,8 +74,11 @@ class SettingsPage extends StatelessWidget {
                     title: "My Orders",
                     subtitle: "In - progress and Completed Orders",
                     icon: Icons.shop,
-                    onTap: (){
-                       Navigator.push(context, MaterialPageRoute(builder: (context)=>OrderPage()));
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => OrderPage()),
+                      );
                     },
                   ),
                   SettingMenuTile(
@@ -93,11 +104,29 @@ class SettingsPage extends StatelessWidget {
                   SizedBox(height: 32),
 
                   SectionHeader(title: "App settings", ShowActionButton: false),
+
                   SizedBox(height: 16),
+                  SettingMenuTile(
+                    title: "Language ",
+                    subtitle: "Select language to you can understand",
+                    icon: Icons.language,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => LanguagePage()),
+                      );
+                    },
+                  ),
                   SettingMenuTile(
                     title: "Load Data",
                     subtitle: "Upload Data your cloud Firebase",
                     icon: Icons.document_scanner,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => LoadDataPage()),
+                      );
+                    },
                   ),
                   SettingMenuTile(
                     title: "Gelocation",

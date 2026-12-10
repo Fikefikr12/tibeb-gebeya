@@ -2,20 +2,24 @@ import 'package:flutter/material.dart';
 
 class CircularImageText extends StatelessWidget {
   const CircularImageText({
-    super.key, 
+    super.key,
     required this.image,
-     required this.title,
-        this.textColor=Colors.white, 
-      this.backgroundColor=Colors.white, 
-      this.onTap,
+    required this.title,
+    this.textColor = Colors.white,
+    this.backgroundColor = Colors.white,
+    this.onTap,
   });
 
- final String image ,title;
- final Color textColor;
- final Color? backgroundColor;
- final void Function()? onTap;
+  final String image, title;
+  final Color textColor;
+  final Color? backgroundColor;
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
+    final bool isNetworkImage =
+        image.startsWith('http://') || image.startsWith('https://');
+
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -23,29 +27,51 @@ class CircularImageText extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              padding: EdgeInsets.all(14),
+              padding: const EdgeInsets.all(8),
               width: 56,
               height: 56,
               decoration: BoxDecoration(
                 color: backgroundColor,
                 borderRadius: BorderRadius.circular(100),
               ),
-             child: Image(image: AssetImage(image),fit: BoxFit.cover,),
+              child: isNetworkImage
+                  ? Image.network(
+                      image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, StackTrace) {
+                        debugPrint('❌ CATEGORY IMAGE ERROR: $error');
+                        debugPrint('❌ CATEGORY IMAGE URL: $image');
+                        return const Icon(Icons.image_not_supported);
+                      },
+                    )
+                  : Image.asset(
+                      image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        debugPrint('❌ ASSET IMAGE ERROR: $error');
+                        debugPrint('❌ ASSET IMAGE PATH: $image');
+
+                        return const Icon(Icons.image_not_supported);
+                      },
+                    ),
             ),
-            SizedBox(height: 3),
-        
+
+            const SizedBox(height: 3),
+
             SizedBox(
               width: 70,
               child: Center(
-                child: Text(title,
-                maxLines: 1,
-                style: TextStyle(
-                  overflow: TextOverflow.ellipsis,
-                  color: textColor,
-                  fontSize: 10
-                ),),
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  style: TextStyle(
+                    overflow: TextOverflow.ellipsis,
+                    color: textColor,
+                    fontSize: 10,
+                  ),
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),

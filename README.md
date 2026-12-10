@@ -28,12 +28,14 @@ The platform provides a convenient online shopping experience, allowing users to
 - Cloud Firestore
 
 ### Backend
+
 - Node.js
 - Express.js
 - MongoDB
 - REST API
 
 ### Payment Integration
+
 - Chapa Payment Gateway
 
 ## 📱 Platform
