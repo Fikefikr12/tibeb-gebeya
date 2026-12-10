@@ -21,7 +21,6 @@ The platform provides a convenient online shopping experience, allowing users to
 ## 🛠️ Tech Stack
 
 ### Frontend
-
 - Flutter
 - Dart
 - BLoC State Management
