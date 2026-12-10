@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ecommerce_frontend/core/l10n/l10n.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/circular_image_text.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/image_slider.dart';
@@ -11,7 +13,6 @@ import 'package:ecommerce_frontend/features/shope/view/all-products/all_products
 import 'package:ecommerce_frontend/features/shope/view/home/widget/grid_layout.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/home_categories.dart';
 import 'package:ecommerce_frontend/features/shope/view/sub_catagory/sub_catagory_page.dart';
-import 'package:ecommerce_frontend/features/shope/view/websoket_page.dart';
 import 'package:ecommerce_frontend/features/shope/widgets/header_container.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/home_app_bar.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/search_Container.dart';
@@ -28,6 +29,10 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final TextEditingController searchController = TextEditingController();
+
+  Timer? debounce;
+
   @override
   void initState() {
     super.initState();
@@ -36,6 +41,35 @@ class _HomePageState extends State<HomePage> {
     context.read<ShopeBloc>().add(GetAllProductsEvent(limit: 2));
     context.read<ShopeBloc>().add(GetAllBannersEvent());
     context.read<ShopeBloc>().add(GetCartEvent());
+  }
+
+  void onSearchChanged(String value) {
+    debounce?.cancel();
+
+    debounce = Timer(const Duration(milliseconds: 500), () {
+      if (!mounted) return;
+
+      context.read<ShopeBloc>().add(SearchProductEvent(query: value));
+    });
+
+    setState(() {});
+  }
+
+  void clearSearch() {
+    debounce?.cancel();
+    searchController.clear();
+
+    context.read<ShopeBloc>().add(SearchProductEvent(query: ''));
+    context.read<ShopeBloc>().add(GetAllProductsEvent(limit: 4));
+
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    debounce?.cancel();
+    searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -52,34 +86,16 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       HomeAppBar(),
 
-                      // websocket
-                      const SizedBox(height: 15),
-
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const WebsoketPage(),
-                                ),
-                              );
-                            },
-                            icon: const Icon(Icons.wifi),
-                            label: const Text('Open WebSocket Demo'),
-                          ),
-                        ),
-                      ),
-
                       const SizedBox(height: 15),
 
                       // SizedBox(height: 30),
                       SearchContainer(
                         text: context.l10n.searchInStore,
                         showBorder: false,
+                        onTap: () {},
+                        controller: searchController,
+                        onChanged: onSearchChanged,
+                        onClear: clearSearch,
                       ),
                       SizedBox(height: 15),
 

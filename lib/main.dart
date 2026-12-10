@@ -84,20 +84,6 @@ class App extends StatelessWidget {
                 ...AppLocalizations.localizationsDelegates.skip(1),
               ],
               routes: {"/verify-email": (context) => VerifyEmailPage()},
-              onGenerateRoute: (settings) {
-                final uri = Uri.tryParse(settings.name ?? '');
-                if (uri?.path == '/payment/status') {
-                  return MaterialPageRoute<void>(
-                    settings: settings,
-                    builder: (_) => PaymentStatusPage(
-                      txRef: uri!.queryParameters['tx_ref'] ??
-                          uri.queryParameters['txRef'] ??
-                          '',
-                    ),
-                  );
-                }
-                return null;
-              },
               home: const SplashScreen(), // 👈 First screen
             );
           },

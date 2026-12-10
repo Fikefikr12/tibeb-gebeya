@@ -9,19 +9,25 @@ class DotOnbording extends StatelessWidget {
  final PageController controller;
   @override
   Widget build(BuildContext context) {
-    return   Positioned(
-      bottom: 90,
-      left: 30,
-      child: SmoothPageIndicator(
-        controller: controller, 
-        count: 3,
-        onDotClicked: (index){
-          context.read<OnbordingBloc>().add(PageChangedEvent(index));
-        },
-        effect: ExpandingDotsEffect(
-          activeDotColor: Colors.deepPurple,
-          dotHeight: 6
+    return Positioned(
+      bottom: 24,
+      left: 0,
+      right: 0,
+      child: Center(
+        child: SmoothPageIndicator(
+          controller: controller,
+          count: 3,
+          onDotClicked: (index) {
+            context.read<OnbordingBloc>().add(PageChangedEvent(index));
+          },
+          effect: const ExpandingDotsEffect(
+            activeDotColor: Colors.deepPurple,
+            dotHeight: 6,
+            dotWidth: 6,
+            expansionFactor: 3
+          ),
         ),
-         ));
+      ),
+    );
   }
 }

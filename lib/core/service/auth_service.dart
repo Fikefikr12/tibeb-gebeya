@@ -23,6 +23,9 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
+  // Initialize Google Sign-In only once on Android.
+  static Future<void>? _googleSignInInitialization;
+
   // sign up on firebase and store on firestore the user
   // Future<void> signUp(BuildContext context) async {
   //   try {
@@ -88,6 +91,7 @@ class AuthService {
   //   }
   // }
 
+  /// save users on mongodb
   Future<void> signUp(BuildContext context) async {
     try {
       if (!signupFormKey.currentState!.validate()) {
@@ -323,26 +327,37 @@ class AuthService {
   Future<UserCredential?> signInWithGoogle() async {
     try {
       // STEP 1: Initialize GoogleSignIn with clientId (optional for Android)
+      // final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+
+      // WEB GOOGLE SIGN-IN
+      // ==========================================
+      if (kIsWeb) {
+        final GoogleAuthProvider googleProvider = GoogleAuthProvider();
+
+        return await _auth.signInWithPopup(googleProvider);
+
+        // await googleSignIn.initialize(
+        //   // ✅ REQUIRED for Web
+        //   clientId:
+        //       "315260986346-paakcts6sdaq0rdbqcpq8ll5igbcj39u.apps.googleusercontent.com",
+        // );
+      }
+      // ANDROID GOOGLE SIGN-IN
+      // ==========================================
       final GoogleSignIn googleSignIn = GoogleSignIn.instance;
 
-      if (kIsWeb) {
-        await googleSignIn.initialize(
-          // ✅ REQUIRED for Web
-          clientId:
-              "315260986346-paakcts6sdaq0rdbqcpq8ll5igbcj39u.apps.googleusercontent.com",
-        );
-      } else {
-        // 📱 ANDROID CONFIG
-        await googleSignIn.initialize(
-          serverClientId:
-              "315260986346-paakcts6sdaq0rdbqcpq8ll5igbcj39u.apps.googleusercontent.com",
-        );
-      }
+      // initialize only onceor  ANDROID CONFIG
+      _googleSignInInitialization ??= googleSignIn.initialize(
+        serverClientId:
+            "315260986346-paakcts6sdaq0rdbqcpq8ll5igbcj39u.apps.googleusercontent.com",
+      );
 
-      //  step 2 start sign in flow
+      await _googleSignInInitialization;
+
+      //  step 2 // open account selection
       final GoogleSignInAccount googleUser = await googleSignIn.authenticate();
 
-      // step 3 ,get auth token
+      // step 3 ,get authentication token
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
       // step 4 , create Firebase credential
@@ -373,14 +388,16 @@ class AuthService {
     await googleSignIn.signOut();
   }
 }
-// Yalefut 5 ametat yaderekut zare yalehubetn mannet setogal 
-//,ahun maderge neger yewedefit 5 ametien ywesnal ena wendm neka denget bel sra 
+// Yalefut 5 ametat yaderekut zare yalehubetn mannet setogal
+//,ahun maderge neger yewedefit 5 ametien ywesnal ena wendm neka denget bel sra
 //ydekmalko awo ydekmal gn amarach yelhm hiwet tgl nat mashenf
-// bacha new lela mnm amarach yelatm,lidebrh yichlal gn dkem,tagel,tar, 
-//ashenf jegna neh ,you can ,think tommoro,is bright 
+// bacha new lela mnm amarach yelatm,lidebrh yichlal gn dkem,tagel,tar,
+//ashenf jegna neh ,you can ,think tommoro,is bright
 // kes ble sra wutietum yamare yhonal
 
-// yewah 
+// yewah
 // 1 kifun bekifu yemaymels
 // 2 kifu lemihonubachu tselyu
 // 3 benie new tfat new yhie yhonew
+
+// mindset ,discipline and habit

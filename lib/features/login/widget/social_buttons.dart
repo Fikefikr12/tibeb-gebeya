@@ -39,20 +39,27 @@ class SocialButtons extends StatelessWidget {
                 );
               }
             },
-            icon: Image(height: 50, image: AssetImage("assets/logos/eg.jpg")),
+            icon: ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: Image.asset(
+                'assets/logos/eg.jpg',
+                fit: BoxFit.cover,
+                height: 50,
+              ),
+            ),
           ),
         ),
-        SizedBox(width: 30),
-        Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(100),
-          ),
-          child: IconButton(
-            onPressed: () {},
-            icon: Image(height: 50, image: AssetImage("assets/logos/ef.png")),
-          ),
-        ),
+        // SizedBox(width: 30),
+        // Container(
+        //   decoration: BoxDecoration(
+        //     border: Border.all(color: Colors.grey),
+        //     borderRadius: BorderRadius.circular(100),
+        //   ),
+        //   child: IconButton(
+        //     onPressed: () {},
+        //     icon: Image(height: 50, image: AssetImage("assets/logos/ef.png")),
+        //   ),
+        // ),
       ],
     );
   }

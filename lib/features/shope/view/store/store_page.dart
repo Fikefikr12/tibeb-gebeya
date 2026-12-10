@@ -37,7 +37,7 @@ class _StorePageState extends State<StorePage> {
   Widget build(BuildContext context) {
     return BlocBuilder<ShopeBloc, ShopeState>(
       builder: (context, state) {
-        final cartCount = state.cart?.totalItems ?? 0;
+        final cartCount = state.cart?.calculateTotalItems ?? 0;
 
         return DefaultTabController(
           length: state.categories.length,

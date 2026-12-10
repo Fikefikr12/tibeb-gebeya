@@ -28,6 +28,7 @@ class ReusableCartItems extends StatelessWidget {
         return Column(
           key: ValueKey(item.id), // keeps rows stable when one is removed
           children: [
+            Divider(thickness: 1, color: Colors.grey.shade300),
             CartItem(item: item),
             SizedBox(height: 16),
             if (showAddRemoveButtons) ...[

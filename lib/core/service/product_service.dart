@@ -253,9 +253,11 @@ class ProductService {
 
   Future<List<Product>> searchProduct(String key) async {
     try {
-      final response = await http.get(
-        Uri.parse('$baseUrl/products/search?key=$key'),
-      );
+      final uri = Uri.parse(
+        '$baseUrl/products/search',
+      ).replace(queryParameters: {'key': key});
+
+      final response = await http.get(uri);
 
       final data = jsonDecode(response.body);
 

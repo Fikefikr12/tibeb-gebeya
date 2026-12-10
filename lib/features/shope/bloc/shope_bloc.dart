@@ -136,9 +136,17 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
     SearchProductEvent event,
     Emitter<ShopeState> emit,
   ) async {
+    final query = event.query.trim();
+
+    if (query.isEmpty) {
+      emit(state.copyWith(searchResults: [], isLoading: false));
+      return;
+    }
+
     try {
-      emit(state.copyWith(isLoading: true));
-      final result = await productService.searchProduct(event.query);
+      emit(state.copyWith(isLoading: true, clearError: true));
+
+      final result = await productService.searchProduct(query);
 
       emit(state.copyWith(products: result, isLoading: false));
     } catch (e) {

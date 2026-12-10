@@ -22,7 +22,7 @@ class CartItem extends StatelessWidget {
       children: [
         RoundedImage(
           width: 60,
-          height: 60,
+          height: 80,
           imageUrl: hasImage ? img : "assets/images/onbording/es1.jpg",
           isNetworkImage: hasImage,
           padding: EdgeInsets.all(8),
@@ -34,11 +34,11 @@ class CartItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BrandTitleWithVerification(
-                title: product.brand,
-                iconColor: AppColor.buttonPrimary,
-              ),
-              ProductTitleText(title: product.title, maxLines: 1),
+              // BrandTitleWithVerification(
+              //   title: product.brand,
+              //   iconColor: AppColor.buttonPrimary,
+              // ),
+              ProductTitleText(title: product.title, size: 16, maxLines: 1),
 
               // color / size come from the product detail page
               if (item.selectedColor != null || item.selectedSize != null)
@@ -46,15 +46,16 @@ class CartItem extends StatelessWidget {
                   TextSpan(
                     children: [
                       if (item.selectedColor != null) ...[
-                        const TextSpan(text: 'Color  ', style: labelStyle),
+                        const TextSpan(text: 'Color : ', style: labelStyle),
                         TextSpan(
                           text: '${item.selectedColor}',
                           style: valueStyle,
                         ),
                       ],
-                      if (item.selectedSize != null) ...[],
+
+                      // if (item.selectedSize != null) ...[],
                       if (item.selectedSize != null) ...[
-                        const TextSpan(text: 'Size  ', style: labelStyle),
+                        const TextSpan(text: '    Size : ', style: labelStyle),
                         TextSpan(text: item.selectedSize, style: valueStyle),
                       ],
                     ],

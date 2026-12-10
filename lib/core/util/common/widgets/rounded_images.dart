@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 class RoundedImage extends StatelessWidget {
   const RoundedImage({
     super.key,
-    this.height=158,
-    this.width=150,
+    this.height = 158,
+    this.width = 150,
     required this.imageUrl,
     this.border,
-      this.applyImageRadius=true,
-      this.backgroundColor,
-    this.fit=BoxFit.contain,
+    this.applyImageRadius = true,
+    this.backgroundColor,
+    this.fit = BoxFit.contain,
     this.padding,
-      this.isNetworkImage=false,
+    this.isNetworkImage = false,
     this.onPressed,
-      this.borderRadius=16,
+    this.borderRadius = 16,
   });
   final double? height, width;
   final String imageUrl;

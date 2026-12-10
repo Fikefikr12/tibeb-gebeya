@@ -14,7 +14,7 @@ class HomeAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ShopeBloc, ShopeState>(
       builder: (context, state) {
-        final cartCount = state.cart?.totalItems ?? 0;
+        final cartCount = state.cart?.calculateTotalItems ?? 0;
 
         return CustomAppbar(
           backgroundColor: Colors.transparent,
@@ -45,7 +45,7 @@ class HomeAppBar extends StatelessWidget {
               child: CartCounterIcon(
                 count: cartCount,
                 onPressed: () {},
-                iconColor: Colors.white,
+                iconColor: Colors.grey.shade300,
               ),
             ),
           ],

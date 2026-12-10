@@ -22,7 +22,7 @@ class CartCounterIcon extends StatelessWidget {
               MaterialPageRoute(builder: (context) => CartPage()),
             );
           },
-          icon: Icon(Icons.shopping_bag_outlined),
+          icon: Icon(Icons.shopping_cart, size: 32),
           color: iconColor,
         ),
         if (count > 0)

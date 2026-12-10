@@ -24,27 +24,6 @@ class LoginPage extends StatelessWidget {
               LoginFormDivider(dividerText: context.l10n.orSigninWith),
               SizedBox(height: 20),
               SocialButtons(),
-              ElevatedButton(
-                onPressed: () {
-                  //  Navigator.push(context, MaterialPageRoute(builder: (context)=>TestMode()));
-                },
-                child: Text("test Mode"),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Share.share("Hey, This message from fikade App");
-                },
-                child: Text("share Text"),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => PdfPrintFormat()),
-                  );
-                },
-                child: Text("Pdf Print Package"),
-              ),
             ],
           ),
         ),

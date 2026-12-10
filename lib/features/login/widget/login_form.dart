@@ -33,7 +33,21 @@ class _LoginFormState extends State<LoginForm> {
                 labelText: context.l10n.enteryourEmail,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey.shade300),
                 ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey.shade300),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: Colors.deepPurple,
+                    width: 1.5,
+                  ),
+                ),
+                filled: true,
+                fillColor: Colors.grey.shade100,
               ),
               validator: MyValidator.validateEmail,
             ),
@@ -56,7 +70,14 @@ class _LoginFormState extends State<LoginForm> {
                 labelText: context.l10n.enteryourpassword,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey.shade300),
                 ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey.shade300),
+                ),
+                filled: true,
+                fillColor: Colors.grey.shade100,
               ),
               validator: MyValidator.validateEmail,
             ),

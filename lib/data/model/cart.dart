@@ -73,4 +73,6 @@ class Cart {
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }
+
+  int get calculateTotalItems => items.length;
 }

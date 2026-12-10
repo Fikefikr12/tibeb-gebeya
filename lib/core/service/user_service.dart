@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart' as auth;
 import 'package:ecommerce_frontend/data/model/user.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
@@ -31,6 +32,12 @@ class UserService {
 
   Future<User> createUser(User user, List<XFile>? imageFiles) async {
     try {
+      final firebaseUser = auth.FirebaseAuth.instance.currentUser;
+
+      if (firebaseUser == null) {
+        throw Exception("Firebase user is not authenticated");
+      }
+
       final request = http.MultipartRequest(
         'POST',
         Uri.parse('$baseUrl/users'),

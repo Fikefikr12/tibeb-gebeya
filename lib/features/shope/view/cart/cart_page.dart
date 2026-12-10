@@ -71,9 +71,17 @@ class _CartPageState extends State<CartPage> {
               );
             }
 
-            return Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: ReusableCartItems(items: cart.items),
+            return SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  children: [
+                    ReusableCartItems(items: cart.items),
+                    SizedBox(height: 8),
+                    Divider(),
+                  ],
+                ),
+              ),
             );
           },
         ),

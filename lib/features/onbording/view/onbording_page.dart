@@ -22,6 +22,12 @@ class _OnbordingPageState extends State<OnbordingPage> {
   final PageController pageController = PageController();
 
   @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocListener<OnbordingBloc, OnboardingState>(
@@ -57,32 +63,59 @@ class _OnbordingPageState extends State<OnbordingPage> {
                     children: [
                       ReusableOnbording(
                         image: "assets/images/onbording/e2.jpg",
-                        title: "Choose your Product",
+                        title: "Find What You Love",
                         subtitle:
-                            "Welcome to a world of limitless choices - your perfect product awaits!",
+                            "Explore a wide range of products, discover new styles, and find everything you need in one place.",
                       ),
+
                       ReusableOnbording(
                         image: "assets/images/onbording/e3.jpg",
-                        title: "Select Payment Method",
+                        title: "Simple & Secure Payments",
                         subtitle:
-                            "For seamless transactions, choose your payment path!",
+                            "Enjoy a smooth checkout experience with convenient payment options and secure transactions.",
                       ),
+
                       ReusableOnbording(
                         image: "assets/images/onbording/e1.jpg",
-                        title: "Deliver at Your Door Step",
+                        title: "Your Orders, Delivered",
                         subtitle:
-                            "From our doorstep to yours - Swift & secure delivery!",
+                            "Shop with confidence and get your favorite products delivered right to your doorstep.",
                       ),
                     ],
                   ),
 
-                  /// Skip
-                  const SkipOnbording(),
+                  // Skip: top right, except last page
+                  BlocBuilder<OnbordingBloc, OnboardingState>(
+                    builder: (context, state) {
+                      if (state.currentIndex == 2) {
+                        return const SizedBox.shrink();
+                      }
 
-                  /// Dot
+                      return const SkipOnbording();
+                    },
+                  ),
+                  BlocBuilder<OnbordingBloc, OnboardingState>(
+                    builder: ((context, state) {
+                      if(state.currentIndex == 0){
+                        return const SizedBox.shrink();
+                      }
+                      return Positioned(
+                          bottom: 16,
+                          left: 16,
+                          child:TextButton(
+                              onPressed: (){
+                                context.read<OnbordingBloc>().add(
+                                  PageChangedEvent(state.currentIndex - 1)
+                                );
+                              },
+                              child: Text('Back')) );
+                    }),
+                  ),
+
+                  /// Dot bottom left
                   DotOnbording(controller: pageController),
 
-                  /// Next
+                  /// Next bottom right
                   const NextOnbordingButton(),
                 ],
               );

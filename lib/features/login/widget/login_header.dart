@@ -14,16 +14,18 @@ class LoginHeader extends StatelessWidget {
           //width: 150,
           image: AssetImage("assets/logos/el.png"),
         ),
-        Text(
-          context.l10n.welcomeBack,
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-            fontSize: 24,
+        Center(
+          child: Text(
+            context.l10n.welcomeBack,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+              fontSize: 24,
+            ),
           ),
         ),
         Text(
-          context.l10n.discoverlimitlesschoisesandunMatchedConvenience,
+          "Use your credentials below and login to your account",
           style: TextStyle(color: Colors.black, fontSize: 16),
         ),
         SizedBox(height: 20),

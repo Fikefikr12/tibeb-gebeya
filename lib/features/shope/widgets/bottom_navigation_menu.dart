@@ -1,4 +1,5 @@
 import 'package:ecommerce_frontend/features/settings/settings_page.dart';
+import 'package:ecommerce_frontend/features/shope/view/cart/cart_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/home_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/wishlist/wish_list_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/store/store_page.dart';
@@ -16,6 +17,7 @@ class _BottomNavigationMenuState extends State<BottomNavigationMenu> {
   final List<Widget> _pages = [
     HomePage(),
     StorePage(),
+    // CartPage(),
     WishListPage(),
     SettingsPage(),
   ];
@@ -29,7 +31,6 @@ class _BottomNavigationMenuState extends State<BottomNavigationMenu> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: NavigationBar(
         indicatorColor: Colors.blueAccent,
@@ -40,10 +41,8 @@ class _BottomNavigationMenuState extends State<BottomNavigationMenu> {
         destinations: [
           NavigationDestination(icon: Icon(Icons.home), label: "Home"),
           NavigationDestination(icon: Icon(Icons.shop), label: "store"),
-          NavigationDestination(
-            icon: Icon(Icons.favorite),
-            label: "Wishlist",
-          ),
+          // NavigationDestination(icon: Icon(Icons.shopping_cart), label: "Cart"),
+          NavigationDestination(icon: Icon(Icons.favorite), label: "Wishlist"),
           NavigationDestination(icon: Icon(Icons.person), label: "profile"),
         ],
       ),

@@ -20,7 +20,10 @@ class SubCatagoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     print("Image url: $image");
     return Scaffold(
-      appBar: CustomAppbar(title: Text(title), showBackArrow: true),
+      appBar: CustomAppbar(
+        title: Text(title, style: TextStyle(fontWeight: FontWeight.w600)),
+        showBackArrow: true,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -31,6 +34,8 @@ class SubCatagoryPage extends StatelessWidget {
                 imageUrl: image,
                 applyImageRadius: true,
                 isNetworkImage: true,
+                fit: BoxFit.cover,
+                padding: EdgeInsets.all(8),
               ),
               SizedBox(height: 32),
 

@@ -27,10 +27,10 @@ class ShopeState {
   final AddressModel? selectedAddress;
   final Cart? cart;
   final List<CartItemModel> cartItems;
-  // Orders
   final List<dynamic> orders;
   final Map<String, dynamic>? selectedOrder;
   final Map<String, dynamic>? currentOrder;
+  final List<Product> searchResults;
 
   ShopeState({
     this.isLoading = false,
@@ -50,12 +50,12 @@ class ShopeState {
     this.message,
     this.addresses = const [],
     this.selectedAddress,
-    // Cart
     this.cart,
     this.cartItems = const [],
     this.orders = const [],
     this.selectedOrder,
     this.currentOrder,
+    this.searchResults = const [],
   });
 
   ShopeState copyWith({
@@ -84,6 +84,7 @@ class ShopeState {
     // ADDED: `x ?? this.x` can never set a value to null, so these flags do it.
     bool clearCart = false,
     bool clearError = false,
+    List<Product>? searchResults,
   }) {
     return ShopeState(
       isLoading: isLoading ?? this.isLoading,
@@ -108,6 +109,7 @@ class ShopeState {
       orders: orders ?? this.orders,
       selectedOrder: selectedOrder ?? this.selectedOrder,
       currentOrder: currentOrder ?? this.currentOrder,
+      searchResults: searchResults ?? this.searchResults,
     );
   }
 }

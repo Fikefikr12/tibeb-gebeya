@@ -8,14 +8,20 @@ class SkipOnbording extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Positioned(
-      top: 40,right: 30,
-      child: TextButton(onPressed: (){
-        context.read<OnbordingBloc>().add(SkipEvent());
-      }, 
-      child: Text("Skip",
-      style: TextStyle(
-        color: Colors.white
-      ),)),);
+    return Positioned(
+      top: 16,
+      right: 10,
+      child: TextButton(
+        onPressed: () {
+          context.read<OnbordingBloc>().add(SkipEvent());
+        },
+        style: TextButton.styleFrom(
+          backgroundColor: Colors.blue,
+          foregroundColor: Colors.white,
+          shape: const StadiumBorder(),
+        ),
+        child: const Text("Skip"),
+      ),
+    );
   }
 }

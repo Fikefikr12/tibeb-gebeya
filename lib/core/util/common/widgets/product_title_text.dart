@@ -4,9 +4,9 @@ class ProductTitleText extends StatelessWidget {
   const ProductTitleText({
     super.key,
     required this.title,
-      this.maxLines=1,
+    this.maxLines = 1,
     this.textAlign,
-      this.size=13,
+    this.size = 13,
   });
 
   final String title;
@@ -19,7 +19,11 @@ class ProductTitleText extends StatelessWidget {
       title,
       maxLines: maxLines,
       textAlign: textAlign,
-      style: TextStyle(overflow: TextOverflow.ellipsis, fontSize: size,fontWeight: FontWeight.w500),
+      style: TextStyle(
+        overflow: TextOverflow.ellipsis,
+        fontSize: size,
+        fontWeight: FontWeight.w700,
+      ),
     );
   }
 }
