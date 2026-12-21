@@ -258,6 +258,7 @@ class Product {
 
   bool get hasVariations => productVariations.isNotEmpty;
 
+  // meshecha waga
   bool get hasSale => salePrice > 0 && salePrice < price;
 
   int get discountPercent =>

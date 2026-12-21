@@ -8,6 +8,7 @@ import 'package:ecommerce_frontend/core/util/common/widgets/product_title_text.d
 import 'package:ecommerce_frontend/core/util/common/widgets/rounded_images.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/shadows.dart';
 import 'package:ecommerce_frontend/core/util/constants/app.colors.dart';
+import 'package:ecommerce_frontend/core/util/formatter/formatter.dart';
 import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/features/shope/view/product_details/product_details_page.dart';
 import 'package:flutter/material.dart';
@@ -138,7 +139,8 @@ class ProductCardVertical extends StatelessWidget {
                       children: [
                         if (product.hasSale) ...[
                           Text(
-                            '\$${product.price.toStringAsFixed(0)}',
+                            AppFormatter.formatCurrency(product.price),
+                            // '\$${product.price.toStringAsFixed(0)}',
                             style: const TextStyle(
                               decoration: TextDecoration.lineThrough,
                               fontSize: 12,
@@ -149,7 +151,10 @@ class ProductCardVertical extends StatelessWidget {
                         ],
                         Flexible(
                           child: ProductPriceText(
-                            price: product.displayPrice.toString(),
+                            // price: product.displayPrice.toString(),
+                            price: AppFormatter.formatCurrency(
+                              product.displayPrice,
+                            ),
                           ),
                         ),
                       ],

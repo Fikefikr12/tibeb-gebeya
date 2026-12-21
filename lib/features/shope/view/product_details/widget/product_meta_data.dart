@@ -3,6 +3,7 @@ import 'package:ecommerce_frontend/core/util/common/widgets/circular_container.d
 import 'package:ecommerce_frontend/core/util/common/widgets/circular_image.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/product_title_text.dart';
 import 'package:ecommerce_frontend/core/util/constants/app.colors.dart';
+import 'package:ecommerce_frontend/core/util/formatter/formatter.dart';
 import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/features/shope/view/product_details/widget/product_price.dart';
 import 'package:flutter/material.dart';
@@ -45,7 +46,8 @@ class ProductMetaData extends StatelessWidget {
               SizedBox(width: 24),
               // price
               Text(
-                '\$250',
+                // '\$250',
+                AppFormatter.formatCurrency(product.price),
                 style: TextStyle(
                   decoration: TextDecoration.lineThrough,
                   overflow: TextOverflow.ellipsis,
@@ -54,7 +56,10 @@ class ProductMetaData extends StatelessWidget {
             ],
 
             SizedBox(width: 24),
-            ProductPrice(price: '${product.price}'),
+            ProductPrice(
+              // price: '${product.price}'
+              price: AppFormatter.formatCurrency(product.displayPrice),
+            ),
           ],
         ),
         SizedBox(height: 18),

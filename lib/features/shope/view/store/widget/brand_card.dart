@@ -28,6 +28,10 @@ class BrandCard extends StatelessWidget {
           children: [
             Flexible(
               child: CircularImage(
+                padding: 4,
+                width: 40,
+                height: 40,
+                fit: BoxFit.cover,
                 isNetworkImage: brand.image.isNotEmpty,
                 image: brand.image.isNotEmpty
                     ? brand.image
@@ -36,7 +40,7 @@ class BrandCard extends StatelessWidget {
                 // overlayColor: Colors.
               ),
             ),
-            SizedBox(width: 10),
+            SizedBox(width: 8),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -45,7 +49,7 @@ class BrandCard extends StatelessWidget {
                   BrandTitleWithVerification(
                     title: brand.name,
                     iconColor: Colors.blue,
-                    brandTextSizes: 14,
+                    // brandTextSizes: 14,
                     fontWeight: FontWeight.bold,
                   ),
                   Text(

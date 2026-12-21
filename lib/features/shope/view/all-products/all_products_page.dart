@@ -10,7 +10,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/shope_bloc.dart';
 
 class AllProductsPage extends StatefulWidget {
-  const AllProductsPage({super.key});
+  final String title;
+  const AllProductsPage({super.key, required this.title});
 
   @override
   State<AllProductsPage> createState() => _AllProductsPageState();
@@ -31,7 +32,7 @@ class _AllProductsPageState extends State<AllProductsPage> {
       appBar: CustomAppbar(
         showBackArrow: true,
         title: Text(
-          "Popular Products",
+          widget.title,
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
       ),

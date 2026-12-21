@@ -8,30 +8,32 @@ import 'package:ecommerce_frontend/data/model/cart.dart';
 import 'package:ecommerce_frontend/data/model/category.dart';
 import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/data/model/review.dart';
+import 'package:ecommerce_frontend/data/model/sub_category_products.dart';
+import 'package:ecommerce_frontend/features/shope/view/sub_catagory/sub_category_page.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 class ProductService {
   static String get baseUrl {
-    return 'https://ecommerce-backend-4lg4.onrender.com/api';
+    //  return 'https://ecommerce-backend-4lg4.onrender.com/api';
 
-    // if (kIsWeb) {
-    //   return 'http://localhost:3000/api';
-    // }
+    if (kIsWeb) {
+      return 'http://localhost:3000/api';
+    }
 
-    // /// Android Emulator
-    // if (Platform.isAndroid) {
-    //   return 'http://192.168.0.117:3000/api';
-    // }
+    /// Android Emulator
+    if (Platform.isAndroid) {
+      return 'http://192.168.0.117:3000/api';
+    }
 
-    // /// iOS Simulator
-    // if (Platform.isIOS) {
-    //   return 'http://localhost:3000/api';
-    // }
+    /// iOS Simulator
+    if (Platform.isIOS) {
+      return 'http://localhost:3000/api';
+    }
 
-    // /// Physical Device
-    // return 'http://192.168.0.117:3000/api';
+    /// Physical Device
+    return 'http://192.168.0.117:3000/api';
   }
 
   Future<Product> createProduct(Product product, XFile? imageFile) async {
@@ -174,6 +176,34 @@ class ProductService {
 
   // Get All Products
   Future<List<Product>> getAllProducts({int? limit}) async {
+    try {
+      String url = '$baseUrl/products';
+
+      if (limit != null) {
+        url += '?limit=$limit';
+      }
+
+      print('API URL => $url');
+
+      final response = await http.get(Uri.parse(url));
+
+      final data = jsonDecode(response.body);
+
+      if (response.statusCode == 200) {
+        return (data['data'] as List).map((e) => Product.fromJson(e)).toList();
+      } else {
+        throw Exception(
+          data['message'] ?? // data['message'] is empty...
+              'Failed to fetch products',
+        );
+      }
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+
+  // Get All Products by query
+  Future<List<Product>> getAllProductsByQuery({int? limit}) async {
     try {
       String url = '$baseUrl/products';
 
@@ -712,7 +742,12 @@ class ProductService {
 
       if (image != null) {
         request.files.add(
-          await http.MultipartFile.fromPath('image', image.path),
+          // await http.MultipartFile.fromPath('image', image.path),
+          await http.MultipartFile.fromBytes(
+            'image',
+            await image.readAsBytes(),
+            filename: image.name,
+          ),
         );
       }
 
@@ -725,7 +760,7 @@ class ProductService {
         return BrandModel.fromJson(jsonData['data']);
       }
 
-      throw Exception(jsonData['message']);
+      throw Exception(jsonData['message'] ?? 'Failed to create brand');
     } catch (e) {
       throw Exception(e.toString());
     }
@@ -1115,6 +1150,29 @@ class ProductService {
       throw Exception(jsonData['message'] ?? 'Failed to load orders');
     } catch (e) {
       throw Exception(e.toString());
+    }
+  }
+
+  // sub category
+
+  Future<List<SubCategoryProducts>> getSubCategories(String categoryId) async {
+    try {
+      final response = await http.get(
+        Uri.parse(
+          '$baseUrl/categories/$categoryId/subcategories',
+        ).replace(queryParameters: {'limit': '4'}),
+      );
+      if (response.statusCode == 200) {
+        final jsonData = jsonDecode(response.body);
+
+        return (jsonData['data'] as List)
+            .map((item) => SubCategoryProducts.fromJson(item))
+            .toList();
+      }
+
+      throw Exception('Failed to load subcategories');
+    } catch (e) {
+      throw Exception('Failed to load subcategories: $e');
     }
   }
 }

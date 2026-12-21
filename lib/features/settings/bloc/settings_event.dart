@@ -7,11 +7,15 @@ sealed class SettingsEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class changeLocaleEvent extends SettingsEvent {
+class ChangeLocaleEvent extends SettingsEvent {
   final Locale locale;
 
-  changeLocaleEvent(this.locale);
+  const ChangeLocaleEvent(this.locale);
 
   @override
   List<Object> get props => [locale];
+}
+
+class LoadLocaleEvent extends SettingsEvent {
+  const LoadLocaleEvent();
 }

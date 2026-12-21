@@ -68,6 +68,9 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
     // Orders
     on<CreateOrderEvent>(_createOrder);
     on<GetUserOrdersEvent>(_getUserOrders);
+
+    // subCategorys
+    on<LoadSubCategoriesEvent>(_loadSubCategories);
   }
 
   Future<void> _createProductEvent(
@@ -257,7 +260,11 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
     try {
       emit(state.copyWith(isLoading: true));
 
-      final updatedUser = await userService.updateUser(event.id, event.user);
+      final updatedUser = await userService.updateUser(
+        event.id,
+        event.user,
+        event.imageFiles,
+      );
 
       emit(state.copyWith(currentUser: updatedUser, isLoading: false));
     } catch (e) {
@@ -882,6 +889,23 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
       emit(state.copyWith(isLoading: false, orders: orders));
     } catch (e) {
       emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> _loadSubCategories(
+    LoadSubCategoriesEvent event,
+    Emitter<ShopeState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLoading: false));
+
+      final subCategories = await productService.getSubCategories(
+        event.categoryId,
+      );
+
+      emit(state.copyWith(subCategories: subCategories, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false));
     }
   }
 }

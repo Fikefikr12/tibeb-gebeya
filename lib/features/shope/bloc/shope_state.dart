@@ -5,6 +5,7 @@ import 'package:ecommerce_frontend/data/model/brand.dart';
 import 'package:ecommerce_frontend/data/model/cart.dart';
 import 'package:ecommerce_frontend/data/model/category.dart';
 import 'package:ecommerce_frontend/data/model/product_model.dart';
+import 'package:ecommerce_frontend/data/model/sub_category_products.dart';
 import 'package:ecommerce_frontend/data/model/user.dart';
 
 class ShopeState {
@@ -31,7 +32,7 @@ class ShopeState {
   final Map<String, dynamic>? selectedOrder;
   final Map<String, dynamic>? currentOrder;
   final List<Product> searchResults;
-
+  final List<SubCategoryProducts> subCategories;
   ShopeState({
     this.isLoading = false,
     this.products = const [],
@@ -56,6 +57,7 @@ class ShopeState {
     this.selectedOrder,
     this.currentOrder,
     this.searchResults = const [],
+    this.subCategories = const [],
   });
 
   ShopeState copyWith({
@@ -85,6 +87,7 @@ class ShopeState {
     bool clearCart = false,
     bool clearError = false,
     List<Product>? searchResults,
+    List<SubCategoryProducts>? subCategories,
   }) {
     return ShopeState(
       isLoading: isLoading ?? this.isLoading,
@@ -101,7 +104,7 @@ class ShopeState {
       brands: brands ?? this.brands,
       selectedBrand: selectedBrand ?? this.selectedBrand,
       wishlist: wishlist ?? this.wishlist,
-      message: message,
+      message: message ?? this.message,
       addresses: addresses ?? this.addresses,
       selectedAddress: selectedAddress ?? this.selectedAddress,
       cart: clearCart ? null : (cart ?? this.cart),
@@ -110,6 +113,7 @@ class ShopeState {
       selectedOrder: selectedOrder ?? this.selectedOrder,
       currentOrder: currentOrder ?? this.currentOrder,
       searchResults: searchResults ?? this.searchResults,
+      subCategories: subCategories ?? this.subCategories,
     );
   }
 }

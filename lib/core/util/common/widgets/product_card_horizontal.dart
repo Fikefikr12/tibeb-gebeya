@@ -7,6 +7,7 @@ import 'package:ecommerce_frontend/core/util/common/widgets/product_title_text.d
 import 'package:ecommerce_frontend/core/util/common/widgets/rounded_images.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/shadows.dart';
 import 'package:ecommerce_frontend/core/util/constants/app.colors.dart';
+import 'package:ecommerce_frontend/core/util/formatter/formatter.dart';
 import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/features/shope/view/product_details/product_details_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/product_details/widget/product_price.dart';
@@ -61,23 +62,27 @@ class ProductCardHorizontal extends StatelessWidget {
                       isNetworkImage: true,
                     ),
                   ),
-                  Positioned(
-                    top: 0,
-                    child: CircularContainer(
-                      height: 22,
-                      width: 40,
-                      radius: 8,
-                      backgroundColor: AppColor.secondary.withOpacity(0.8),
-                      padding: EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                      child: Text(
-                        "${product.salePrice}%",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 12,
+                  if (product.discountPercent > 0)
+                    Positioned(
+                      top: 0,
+                      child: CircularContainer(
+                        height: 22,
+                        width: 40,
+                        radius: 8,
+                        backgroundColor: AppColor.secondary.withOpacity(0.8),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          "-${product.discountPercent}%",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                     ),
-                  ),
                   Positioned(
                     right: 0,
                     top: -10,
@@ -99,7 +104,7 @@ class ProductCardHorizontal extends StatelessWidget {
                         ProductTitleText(title: product.title, maxLines: 2),
                         SizedBox(height: 8),
                         BrandTitleWithVerification(
-                          title: product.brand!,
+                          title: product.brand,
                           iconColor: Colors.blueAccent,
                         ),
                       ],
@@ -109,22 +114,28 @@ class ProductCardHorizontal extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Flexible(
-                          child: ProductPrice(price: product.price.toString()),
+                          child: ProductPrice(
+                            // price: product.price.toString()
+                            price: AppFormatter.formatCurrency(product.price),
+                          ),
                         ),
                         // add to cart button
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(12),
-                              bottomRight: Radius.circular(16),
+                        GestureDetector(
+                          onTap: () {},
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(12),
+                                bottomRight: Radius.circular(16),
+                              ),
                             ),
-                          ),
-                          child: SizedBox(
-                            height: 36,
-                            width: 36,
-                            child: Center(
-                              child: Icon(Icons.add, color: Colors.white),
+                            child: SizedBox(
+                              height: 36,
+                              width: 36,
+                              child: Center(
+                                child: Icon(Icons.add, color: Colors.white),
+                              ),
                             ),
                           ),
                         ),

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class ProductPrice extends StatelessWidget {
   const ProductPrice({
     super.key,
-    this.currencySign = '\$',
+    this.currencySign = '',
     required this.price,
     this.maxLines = 1,
     this.lineThrough = false,
@@ -19,7 +19,9 @@ class ProductPrice extends StatelessWidget {
       currencySign + price,
       maxLines: maxLines,
       style: TextStyle(
-        decoration: lineThrough ? TextDecoration.lineThrough : TextDecoration.none,
+        decoration: lineThrough
+            ? TextDecoration.lineThrough
+            : TextDecoration.none,
         fontWeight: FontWeight.bold,
         overflow: TextOverflow.ellipsis,
         fontSize: 18,
