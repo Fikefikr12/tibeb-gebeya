@@ -9,7 +9,6 @@ import 'package:ecommerce_frontend/data/model/category.dart';
 import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/data/model/review.dart';
 import 'package:ecommerce_frontend/data/model/sub_category_products.dart';
-import 'package:ecommerce_frontend/features/shope/view/sub_catagory/sub_category_page.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
@@ -316,6 +315,10 @@ class ProductService {
       request.fields['name'] = category.name;
       request.fields['description'] = category.description ?? '';
       request.fields['isActive'] = category.isActive.toString();
+      // Send parentId only when creating a subcategory.
+      if (category.parentId != null && category.parentId!.isNotEmpty) {
+        request.fields['parentId'] = category.parentId!;
+      }
 
       if (imageFile != null) {
         final bytes = await imageFile.readAsBytes();
@@ -446,7 +449,13 @@ class ProductService {
       request.fields['isActive'] = isActive.toString();
       request.fields['targetScreen'] = targetScreen;
 
-      request.files.add(await http.MultipartFile.fromPath('image', image.path));
+      final bytes = await image.readAsBytes();
+      // support flutter web
+      request.files.add(
+        http.MultipartFile.fromBytes('image', bytes, filename: image.name),
+      );
+
+      // request.files.add(await http.MultipartFile.fromPath('image', image.path));
 
       final streamedResponse = await request.send();
 
@@ -1159,20 +1168,92 @@ class ProductService {
     try {
       final response = await http.get(
         Uri.parse(
-          '$baseUrl/categories/$categoryId/subcategories',
+          '$baseUrl/category/$categoryId/subcategories',
         ).replace(queryParameters: {'limit': '4'}),
       );
       if (response.statusCode == 200) {
         final jsonData = jsonDecode(response.body);
+        final data = jsonData['data'];
+        if (data is! List) {
+          throw const FormatException(
+            'Subcategories response data must be a list',
+          );
+        }
 
-        return (jsonData['data'] as List)
-            .map((item) => SubCategoryProducts.fromJson(item))
-            .toList();
+        return data.map((item) {
+          if (item is! Map) {
+            throw const FormatException(
+              'Subcategories response items must be objects',
+            );
+          }
+          return SubCategoryProducts.fromJson(Map<String, dynamic>.from(item));
+        }).toList();
       }
 
-      throw Exception('Failed to load subcategories');
+      throw Exception('Failed to load subcategories: ${response.body}');
     } catch (e) {
       throw Exception('Failed to load subcategories: $e');
+    }
+  }
+
+  Future<List<Product>> getSubCategoryProducts(String subCategoryId) async {
+    try {
+      final response = await http.get(
+        Uri.parse('$baseUrl/category/subcategory/$subCategoryId/products'),
+      );
+      if (response.statusCode == 200) {
+        final jsonData = jsonDecode(response.body);
+        final data = jsonData['data'];
+        if (data is! List) {
+          throw const FormatException(
+            'Subcategory products response data must be a list',
+          );
+        }
+
+        return data.map((product) {
+          if (product is! Map) {
+            throw const FormatException(
+              'Subcategory products response items must be objects',
+            );
+          }
+          return Product.fromJson(Map<String, dynamic>.from(product));
+        }).toList();
+      }
+      throw Exception('Failed to load subcategory Products: ${response.body}');
+    } catch (e) {
+      throw Exception('Failed to load subcategory Products: $e');
+    }
+  }
+
+  Future<bool> linkProductToCategory({
+    required String productId,
+    required String categoryId,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/products/link-category'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'productId': productId, 'categoryId': categoryId}),
+      );
+
+      final data = jsonDecode(response.body);
+
+      // New relationship created.
+      if (response.statusCode == 201 && data['success'] == true) {
+        return true;
+      }
+
+      // Relationship already exists.
+      // Treat this as success because the desired relationship is present.
+      if (response.statusCode == 409) {
+        print('Product is already linked to this category.');
+        return true;
+      }
+
+      throw Exception(data['message'] ?? 'Failed to link  product to category');
+    } catch (e) {
+      print('Link product to category error: $e');
+      rethrow;
     }
   }
 }

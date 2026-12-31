@@ -127,7 +127,6 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       ImageSlider(banners: state.banners),
                       SizedBox(height: 15),
-
                       SectionHeader(
                         title: context.l10n.popularProducts,
                         onPressed: () {

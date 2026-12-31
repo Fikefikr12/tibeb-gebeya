@@ -1,7 +1,9 @@
 import 'package:ecommerce_frontend/core/util/common/widgets/custom_appbar.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/section_header.dart';
 import 'package:ecommerce_frontend/features/settings/widgets/setting_menu_tile.dart';
+import 'package:ecommerce_frontend/features/shope/view/loadData/view/upload_banner_view.dart';
 import 'package:ecommerce_frontend/features/shope/view/loadData/view/upload_brand_view.dart';
+import 'package:ecommerce_frontend/features/shope/view/loadData/view/upload_category_view.dart';
 import 'package:ecommerce_frontend/features/shope/view/loadData/view/upload_product_view.dart';
 import 'package:flutter/material.dart';
 
@@ -29,6 +31,14 @@ class _LoadDataPageState extends State<LoadDataPage> {
                 subtitle: '',
                 icon: Icons.app_blocking_outlined,
                 trailing: Icon(Icons.arrow_circle_up_rounded),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => UploadCategoryView(),
+                    ),
+                  );
+                },
               ),
               SettingMenuTile(
                 title: 'Upload Brand',
@@ -61,6 +71,12 @@ class _LoadDataPageState extends State<LoadDataPage> {
                 subtitle: '',
                 icon: Icons.image,
                 trailing: Icon(Icons.arrow_circle_up_rounded),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => UploadBannerView()),
+                  );
+                },
               ),
             ],
           ),

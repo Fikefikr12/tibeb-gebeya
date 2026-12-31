@@ -87,6 +87,8 @@ class _SortableProductState extends State<SortableProduct> {
               value: selectedSort,
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.sort_sharp),
+                filled: true,
+                fillColor: Colors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: AppColor.borderPrimary),
@@ -100,7 +102,10 @@ class _SortableProductState extends State<SortableProduct> {
                   .map(
                     (option) => DropdownMenuItem<String>(
                       value: option,
-                      child: Text(option),
+                      child: Text(
+                        option,
+                        style: TextStyle(color: Colors.black),
+                      ),
                     ),
                   )
                   .toList(),

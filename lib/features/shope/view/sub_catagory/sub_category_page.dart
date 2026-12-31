@@ -2,7 +2,6 @@ import 'package:ecommerce_frontend/core/util/common/widgets/custom_appbar.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/product_card_horizontal.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/rounded_images.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/section_header.dart';
-import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_bloc.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_event.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_state.dart';
@@ -34,7 +33,7 @@ class _SubCetagoryPageState extends State<SubCetagoryPage> {
 
   @override
   Widget build(BuildContext context) {
-    print("Image url: ${widget.image}");
+    // print("Image url: ${widget.image}");
     return Scaffold(
       appBar: CustomAppbar(
         title: Text(
@@ -90,6 +89,7 @@ class _SubCetagoryPageState extends State<SubCetagoryPage> {
 
                   // dynamic subcategorys and product
                   ...state.subCategories.map((item) {
+                    final products = item.products;
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 32.0),
                       child: Column(
@@ -98,18 +98,22 @@ class _SubCetagoryPageState extends State<SubCetagoryPage> {
 
                           const SizedBox(height: 16),
 
-                          if (item.products.isEmpty)
+                          if (products.isEmpty)
                             const Text('No products available')
                           else
-                            ListView.separated(
-                              itemCount: item.products.length,
-                              scrollDirection: Axis.horizontal,
-                              separatorBuilder: (_, _) => SizedBox(width: 16),
-                              itemBuilder: (_, index) {
-                                return ProductCardHorizontal(
-                                  product: item.products[index],
-                                );
-                              },
+                            SizedBox(
+                              height: 124,
+                              child: ListView.separated(
+                                itemCount: products.length,
+                                scrollDirection: Axis.horizontal,
+                                separatorBuilder: (_, _) =>
+                                    const SizedBox(width: 16),
+                                itemBuilder: (_, index) {
+                                  return ProductCardHorizontal(
+                                    product: products[index],
+                                  );
+                                },
+                              ),
                             ),
                         ],
                       ),

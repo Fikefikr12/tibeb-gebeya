@@ -239,3 +239,8 @@ class LoadSubCategoriesEvent extends ShopeEvent {
 
   LoadSubCategoriesEvent(this.categoryId);
 }
+
+class LoadSubCategoryProducts extends ShopeEvent {
+  final String subCategoryId;
+  LoadSubCategoryProducts(this.subCategoryId);
+}

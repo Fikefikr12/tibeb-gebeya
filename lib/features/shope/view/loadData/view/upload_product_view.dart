@@ -4,6 +4,7 @@ import 'package:ecommerce_frontend/features/shope/bloc/shope_event.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_state.dart';
 import 'package:ecommerce_frontend/features/shope/view/loadData/widgets/upload_form.dart';
 import 'package:ecommerce_frontend/features/shope/view/loadData/widgets/upload_helper.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,10 +17,9 @@ class UploadProductView extends StatefulWidget {
 }
 
 class _UploadProductViewState extends State<UploadProductView> {
-  final _formCtrl = GlobalKey<FormState>();
   final _formKey = GlobalKey<FormState>();
   final _titleCtrl = TextEditingController();
-  final _categoryCtrl = TextEditingController();
+  final _nameCtrl = TextEditingController();
   final _brandCtrl = TextEditingController();
   final _priceCtrl = TextEditingController();
   final _salePriceCtrl = TextEditingController();
@@ -27,6 +27,9 @@ class _UploadProductViewState extends State<UploadProductView> {
   final _skuCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
   XFile? _thumbnail;
+  final List<XFile> _galleryImages = [];
+  String? _selectedMainCategoryId;
+  String? _selectedSubCategoryId;
 
   Future<void> _selectThumbnail() async {
     final picked = await pickUploadImage();
@@ -38,15 +41,43 @@ class _UploadProductViewState extends State<UploadProductView> {
     }
   }
 
+  Future<void> _selectGalleryImages() async {
+    final picked = await ImagePicker().pickMultiImage(imageQuality: 85);
+    if (picked.isNotEmpty && mounted) {
+      setState(() {
+        _galleryImages.addAll(picked);
+      });
+    }
+  }
+
+  void _removeGalleryImage(int index) {
+    setState(() {
+      _galleryImages.removeAt(index);
+    });
+  }
+
   void _submit() {
+    if (_thumbnail == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please select a main product thumbnail')),
+      );
+      return;
+    }
+
     if (!_formKey.currentState!.validate()) return;
 
-    final title = _titleCtrl.text.trim();
+    // Use the selected subcategory ID when available.
+    // Otherwise, use the main category ID.
+    final selectedCategoryId =
+        _selectedSubCategoryId ?? _selectedMainCategoryId;
+
+    if (selectedCategoryId == null) return;
+
     final product = Product(
       id: '',
-      name: title,
-      title: title,
-      category: _categoryCtrl.text.trim(),
+      name: _nameCtrl.text.trim(),
+      title: _titleCtrl.text.trim(),
+      category: selectedCategoryId,
       brand: _brandCtrl.text.trim(),
       price: double.tryParse(_priceCtrl.text.trim()) ?? 0,
       salePrice: double.tryParse(_salePriceCtrl.text.trim()) ?? 0,
@@ -62,7 +93,7 @@ class _UploadProductViewState extends State<UploadProductView> {
   @override
   void dispose() {
     _titleCtrl.dispose();
-    _categoryCtrl.dispose();
+    _nameCtrl.dispose();
     _brandCtrl.dispose();
     _priceCtrl.dispose();
     _salePriceCtrl.dispose();
@@ -77,6 +108,21 @@ class _UploadProductViewState extends State<UploadProductView> {
     return BlocConsumer<ShopeBloc, ShopeState>(
       listener: listenToUploadState,
       builder: (context, state) {
+        final categories = state.categories.where(
+          (category) => category.parentId == null,
+        );
+        final mainCategories = state.categories
+            .where((category) => category.parentId == null && category.isActive)
+            .toList();
+
+        final subCategories = state.categories
+            .where(
+              (category) =>
+                  category.parentId == _selectedMainCategoryId &&
+                  category.isActive,
+            )
+            .toList();
+
         return Scaffold(
           appBar: AppBar(
             backgroundColor: kUploadBgColor,
@@ -95,6 +141,7 @@ class _UploadProductViewState extends State<UploadProductView> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),
+
                   UploadImageBox(
                     imageFile: _thumbnail,
                     title: 'Main Thumbnail',
@@ -102,7 +149,18 @@ class _UploadProductViewState extends State<UploadProductView> {
                     onTap: _selectThumbnail,
                   ),
                   const SizedBox(height: 16),
+                  const UploadSectionLabel('Product Name'),
+                  UploadInputField(
+                    controller: _nameCtrl,
+                    hint: 'e.g. Wireless Noise-Canceling Earbuds Pro',
+                    validator: (v) =>
+                        (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  ),
+
+                  const SizedBox(height: 16),
                   const UploadSectionLabel('Product Title'),
+                  const SizedBox(height: 14),
+
                   UploadInputField(
                     controller: _titleCtrl,
                     hint: 'e.g. Wireless Noise-Canceling Earbuds Pro',
@@ -111,17 +169,81 @@ class _UploadProductViewState extends State<UploadProductView> {
                   ),
                   const SizedBox(height: 14),
                   const UploadSectionLabel('Category'),
-                  UploadInputField(
-                    controller: _categoryCtrl,
-                    hint: 'Select or enter category (e.g. Electronics)',
-                    prefixIcon: const Icon(
-                      Icons.grid_view_outlined,
-                      color: Color(0xFF2563EB),
+                  DropdownButtonFormField<String>(
+                    value: _selectedMainCategoryId,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      hintText: 'Select Product Category',
+                      prefixIcon: Icon(Icons.grid_view_outlined),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                    validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? 'Required' : null,
+
+                    items: mainCategories.map((category) {
+                      return DropdownMenuItem<String>(
+                        value: category.id,
+                        child: Text(category.name),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _selectedMainCategoryId = value;
+                      });
+                    },
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please select a main category';
+                      }
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 14),
+
+                  const UploadSectionLabel('Subcategory'),
+                  const SizedBox(height: 8),
+                  DropdownButtonFormField(
+                    value: _selectedSubCategoryId,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      hintText: _selectedMainCategoryId == null
+                          ? 'Select a main bategory first'
+                          : subCategories.isEmpty
+                          ? 'No subcategories awailable'
+                          : 'Select SubCategory',
+                      prefixIcon: Icon(Icons.account_tree_outlined),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+
+                    items: subCategories.map((category) {
+                      return DropdownMenuItem<String>(
+                        value: category.id,
+                        child: Text(category.name),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      subCategories.isEmpty
+                          ? null
+                          : setState(() {
+                              _selectedSubCategoryId = value;
+                            });
+                    },
+                    validator: (value) {
+                      // A subcategory is required only when the selected
+                      // main category has available subcategories.
+                      if (subCategories.isNotEmpty &&
+                          (value == null || value.isEmpty)) {
+                        return 'Please select a subcategory';
+                      }
+                      return null;
+                    },
+                  ),
                   const UploadSectionLabel('Brand'),
                   UploadInputField(
                     controller: _brandCtrl,

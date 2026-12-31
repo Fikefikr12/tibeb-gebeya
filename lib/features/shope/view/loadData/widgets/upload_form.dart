@@ -273,7 +273,7 @@ class PrimaryUploadButton extends StatelessWidget {
                 height: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.4,
-                  color: Colors.white,
+                  color: Colors.blue,
                 ),
               )
             : Text(

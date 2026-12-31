@@ -33,6 +33,7 @@ class ShopeState {
   final Map<String, dynamic>? currentOrder;
   final List<Product> searchResults;
   final List<SubCategoryProducts> subCategories;
+  final List<Product> subCategoryProducts;
   ShopeState({
     this.isLoading = false,
     this.products = const [],
@@ -58,6 +59,7 @@ class ShopeState {
     this.currentOrder,
     this.searchResults = const [],
     this.subCategories = const [],
+    this.subCategoryProducts = const [],
   });
 
   ShopeState copyWith({
@@ -88,6 +90,7 @@ class ShopeState {
     bool clearError = false,
     List<Product>? searchResults,
     List<SubCategoryProducts>? subCategories,
+    List<Product>? subCategoryProducts,
   }) {
     return ShopeState(
       isLoading: isLoading ?? this.isLoading,
@@ -114,6 +117,7 @@ class ShopeState {
       currentOrder: currentOrder ?? this.currentOrder,
       searchResults: searchResults ?? this.searchResults,
       subCategories: subCategories ?? this.subCategories,
+      subCategoryProducts: subCategoryProducts ?? this.subCategoryProducts,
     );
   }
 }

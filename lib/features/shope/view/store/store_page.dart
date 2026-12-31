@@ -124,17 +124,24 @@ class _StorePageState extends State<StorePage> {
                       ),
                     ),
                     bottom: CustomTabBar(
-                      tabs: state.categories.map((category) {
-                        return Tab(child: Text(category.name));
-                      }).toList(),
+                      tabs: state.categories
+                          .where((category) => category.parentId == null)
+                          .map((category) => Tab(child: Text(category.name)))
+                          .toList(),
                     ),
                   ),
                 ];
               },
               body: TabBarView(
-                children: state.categories.map((Category) {
-                  return CatagoryTab(category: Category, brands: state.brands);
-                }).toList(),
+                children: state.categories
+                    .where((category) => category.parentId == null)
+                    .map((category) {
+                      return CatagoryTab(
+                        category: category,
+                        brands: state.brands,
+                      );
+                    })
+                    .toList(),
               ),
             ),
           ),
