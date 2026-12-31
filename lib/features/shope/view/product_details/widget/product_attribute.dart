@@ -2,6 +2,7 @@ import 'package:ecommerce_frontend/core/util/common/widgets/choise_chipe.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/circular_container.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/product_title_text.dart';
 import 'package:ecommerce_frontend/core/util/common/widgets/section_header.dart';
+import 'package:ecommerce_frontend/core/util/formatter/formatter.dart';
 import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/features/shope/view/product_details/widget/product_price.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +63,8 @@ class ProductAttributeWidget extends StatelessWidget {
                             // the selected variation's price
                             if (onSale) ...[
                               Text(
-                                '\$ ${price.toStringAsFixed(0)}',
+                                // '\$ ${price.toStringAsFixed(0)}',
+                                AppFormatter.formatCurrency(price),
                                 style: const TextStyle(
                                   decoration: TextDecoration.lineThrough,
                                   fontSize: 14,

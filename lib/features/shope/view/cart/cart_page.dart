@@ -1,4 +1,5 @@
 import 'package:ecommerce_frontend/core/util/common/widgets/custom_appbar.dart';
+import 'package:ecommerce_frontend/core/util/formatter/formatter.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_bloc.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_event.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_state.dart';
@@ -33,57 +34,59 @@ class _CartPageState extends State<CartPage> {
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
       ),
-      body: BlocListener<ShopeBloc, ShopeState>(
-        listenWhen: (p, c) =>
-            c.errorMessage != null && p.errorMessage != c.errorMessage,
-        listener: (context, state) {
-          setState(() => _isPlacingOrder = false);
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
-        },
-
-        child: BlocBuilder<ShopeBloc, ShopeState>(
-          buildWhen: (p, c) =>
-              p.cart != c.cart ||
-              p.isLoading != c.isLoading ||
-              p.errorMessage != c.errorMessage,
-          builder: (context, state) {
-            final cart = state.cart;
-
-            if (state.isLoading && cart == null) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (cart == null) {
-              return Center(
-                child: Text(
-                  state.errorMessage ?? 'No cart data',
-                  style: const TextStyle(fontSize: 16),
-                ),
-              );
-            }
-            if (cart.items.isEmpty) {
-              return const Center(
-                child: Text(
-                  'Your cart is empty',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-              );
-            }
-
-            return SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: Column(
-                  children: [
-                    ReusableCartItems(items: cart.items),
-                    SizedBox(height: 8),
-                    Divider(),
-                  ],
-                ),
-              ),
-            );
+      body: SafeArea(
+        child: BlocListener<ShopeBloc, ShopeState>(
+          listenWhen: (p, c) =>
+              c.errorMessage != null && p.errorMessage != c.errorMessage,
+          listener: (context, state) {
+            setState(() => _isPlacingOrder = false);
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
           },
+
+          child: BlocBuilder<ShopeBloc, ShopeState>(
+            buildWhen: (p, c) =>
+                p.cart != c.cart ||
+                p.isLoading != c.isLoading ||
+                p.errorMessage != c.errorMessage,
+            builder: (context, state) {
+              final cart = state.cart;
+
+              if (state.isLoading && cart == null) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (cart == null) {
+                return Center(
+                  child: Text(
+                    state.errorMessage ?? 'No cart data',
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                );
+              }
+              if (cart.items.isEmpty) {
+                return const Center(
+                  child: Text(
+                    'Your cart is empty',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
+                );
+              }
+
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    children: [
+                      ReusableCartItems(items: cart.items),
+                      SizedBox(height: 8),
+                      Divider(),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
         ),
       ),
       bottomNavigationBar: BlocBuilder<ShopeBloc, ShopeState>(
@@ -96,25 +99,37 @@ class _CartPageState extends State<CartPage> {
           final total = items.fold<double>(0, (sum, i) => sum + i.lineTotal);
 
           return Padding(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Subtotal',
-                      style: TextStyle(fontWeight: FontWeight.w500),
-                    ),
-                    Text(
-                      '\$${total.toStringAsFixed(2)}',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                Container(
+                  height: 60,
+                  padding: EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.blue.withOpacity(0.1),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Subtotal',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  ],
+                      Text(
+                        // '\$${total.toStringAsFixed(2)}',
+                        AppFormatter.formatCurrency(total),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
@@ -138,6 +153,7 @@ class _CartPageState extends State<CartPage> {
                     child: const Text("Checkout"),
                   ),
                 ),
+                SizedBox(height: 30),
               ],
             ),
           );

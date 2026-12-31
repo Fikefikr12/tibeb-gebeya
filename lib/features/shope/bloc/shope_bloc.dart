@@ -68,6 +68,10 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
     // Orders
     on<CreateOrderEvent>(_createOrder);
     on<GetUserOrdersEvent>(_getUserOrders);
+
+    // subCategorys
+    on<LoadSubCategoriesEvent>(_loadSubCategories);
+    on<LoadSubCategoryProducts>(_loadSubCategoriesProducts);
   }
 
   Future<void> _createProductEvent(
@@ -77,8 +81,19 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
     try {
       emit(state.copyWith(isLoading: true));
 
-      await productService.createProduct(event.product, event.image);
+      // create product
+      final createdProduct = await productService.createProduct(
+        event.product,
+        event.image,
+      );
 
+      // link using ids
+      await productService.linkProductToCategory(
+        productId: createdProduct.id,
+        categoryId: event.product.category,
+      );
+
+      // refresh products
       final newProducts = await productService.getAllProducts();
 
       emit(state.copyWith(products: newProducts, isLoading: false));
@@ -257,7 +272,11 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
     try {
       emit(state.copyWith(isLoading: true));
 
-      final updatedUser = await userService.updateUser(event.id, event.user);
+      final updatedUser = await userService.updateUser(
+        event.id,
+        event.user,
+        event.imageFiles,
+      );
 
       emit(state.copyWith(currentUser: updatedUser, isLoading: false));
     } catch (e) {
@@ -307,7 +326,14 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
         event.category,
         event.image,
       );
-      emit(state.copyWith(selectedCategory: category, isLoading: false));
+      final newCategory = await productService.getAllCategories();
+      emit(
+        state.copyWith(
+          categories: newCategory,
+          selectedCategory: category,
+          isLoading: false,
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
     }
@@ -389,7 +415,15 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
         image: event.image,
       );
 
-      emit(state.copyWith(selectedBanner: banner, isLoading: false));
+      final newBanners = await productService.getAllBanners();
+
+      emit(
+        state.copyWith(
+          banners: newBanners,
+          selectedBanner: banner,
+          isLoading: false,
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
     }
@@ -880,6 +914,58 @@ class ShopeBloc extends Bloc<ShopeEvent, ShopeState> {
       final orders = await productService.getUserOrders(token: token);
 
       emit(state.copyWith(isLoading: false, orders: orders));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> _loadSubCategories(
+    LoadSubCategoriesEvent event,
+    Emitter<ShopeState> emit,
+  ) async {
+    try {
+      emit(
+        state.copyWith(
+          isLoading: true,
+          clearError: true,
+          subCategories: const [],
+        ),
+      );
+
+      final categories = await productService.getSubCategories(
+        event.categoryId,
+      );
+      final subCategories = await Future.wait(
+        categories.map((subcategory) async {
+          if (subcategory.products.isNotEmpty ||
+              subcategory.category.id.isEmpty) {
+            return subcategory;
+          }
+
+          final products = await productService.getSubCategoryProducts(
+            subcategory.category.id,
+          );
+          return subcategory.copyWith(products: products);
+        }),
+      );
+
+      emit(state.copyWith(subCategories: subCategories, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> _loadSubCategoriesProducts(
+    LoadSubCategoryProducts event,
+    Emitter<ShopeState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(isLoading: true, clearError: true));
+
+      final products = await productService.getSubCategoryProducts(
+        event.subCategoryId,
+      );
+      emit(state.copyWith(isLoading: false, subCategoryProducts: products));
     } catch (e) {
       emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
     }

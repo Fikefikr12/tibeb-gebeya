@@ -1,4 +1,5 @@
 import 'package:ecommerce_frontend/core/util/common/widgets/product_price_text.dart';
+import 'package:ecommerce_frontend/core/util/formatter/formatter.dart';
 import 'package:ecommerce_frontend/data/model/cart.dart';
 import 'package:ecommerce_frontend/data/model/cart_Item.dart';
 import 'package:ecommerce_frontend/features/shope/view/cart/widgets/cart_item.dart';
@@ -21,31 +22,42 @@ class ReusableCartItems extends StatelessWidget {
     return ListView.separated(
       shrinkWrap: true,
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: 32),
+      separatorBuilder: (_, __) => SizedBox(height: 10),
       itemBuilder: (_, index) {
         final item = items[index];
 
-        return Column(
-          key: ValueKey(item.id), // keeps rows stable when one is removed
-          children: [
-            Divider(thickness: 1, color: Colors.grey.shade300),
-            CartItem(item: item),
-            SizedBox(height: 16),
-            if (showAddRemoveButtons) ...[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      SizedBox(width: 70),
-                      ProductQuantityWithAddAndRemove(item: item),
-                    ],
-                  ),
-                  ProductPriceText(price: item.lineTotal.toStringAsFixed(2)),
-                ],
-              ),
+        return Container(
+          padding: EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.shade300, width: 1),
+          ),
+          child: Column(
+            key: ValueKey(item.id), // keeps rows stable when one is removed
+            children: [
+              // Divider(thickness: 1, color: Colors.grey.shade300),
+              CartItem(item: item),
+              SizedBox(height: 16),
+              if (showAddRemoveButtons) ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        // SizedBox(width: 70),
+                        ProductQuantityWithAddAndRemove(item: item),
+                      ],
+                    ),
+
+                    ProductPriceText(
+                      // price: item.lineTotal.toStringAsFixed(2)
+                      price: AppFormatter.formatCurrency(item.lineTotal),
+                    ),
+                  ],
+                ),
+              ],
             ],
-          ],
+          ),
         );
       },
     );

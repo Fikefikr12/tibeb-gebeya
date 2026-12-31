@@ -9,25 +9,25 @@ import 'package:image_picker/image_picker.dart';
 
 class UserService {
   static String get baseUrl {
-    return 'https://ecommerce-backend-4lg4.onrender.com/api';
+    //return  'https://ecommerce-backend-4lg4.onrender.com/api';
 
     /// Flutter Web /chrome
-    // if (kIsWeb) {
-    //   return 'http://localhost:3000/api';
-    // }
+    if (kIsWeb) {
+      return 'http://localhost:3000/api';
+    }
 
     // /// Android Emulator
-    // if (Platform.isAndroid) {
-    //   return 'http://192.168.0.117:3000/api';
-    // }
+    if (Platform.isAndroid) {
+      return 'http://192.168.0.117:3000/api';
+    }
 
     // /// iOS Simulator
-    // if (Platform.isIOS) {
-    //   return 'http://localhost:3000/api';
-    // }
+    if (Platform.isIOS) {
+      return 'http://localhost:3000/api';
+    }
 
     // /// Physical Device
-    // return 'http://192.168.0.117:3000/api';
+    return 'http://192.168.0.117:3000/api';
   }
 
   Future<User> createUser(User user, List<XFile>? imageFiles) async {
@@ -145,24 +145,40 @@ class UserService {
     }
   }
 
-  Future<User> updateUser(String id, User user) async {
+  Future<User> updateUser(String id, User user, List<XFile>? imageFiles) async {
     try {
-      final response = await http.put(
+      final request = http.MultipartRequest(
+        'PUT',
         Uri.parse('$baseUrl/users/$id'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'name': user.name,
-          'username': user.username,
-          'email': user.email,
-          'profileImage': user.profileImage,
-          'address': user.address,
-          'phone': user.phone,
-          'location': user.location,
-          'isActive': user.isActive,
-        }),
       );
 
-      final data = jsonDecode(response.body);
+      // Text fields
+      request.fields['name'] = user.name ?? '';
+      request.fields['username'] = user.username;
+      request.fields['email'] = user.email;
+      request.fields['address'] = user.address ?? '';
+      request.fields['phone'] = user.phone ?? '';
+      request.fields['location'] = user.location ?? '';
+      request.fields['isActive'] = user.isActive.toString();
+
+      // Upload profile image
+      if (imageFiles != null && imageFiles.isNotEmpty) {
+        for (final imageFile in imageFiles) {
+          request.files.add(
+            http.MultipartFile.fromBytes(
+              'images',
+              await imageFile.readAsBytes(),
+              filename: imageFile.name,
+            ),
+          );
+        }
+      }
+
+      final response = await request.send();
+      final responseData = await response.stream.bytesToString();
+
+      final data = jsonDecode(responseData);
+
       if (response.statusCode == 200) {
         return User.fromJson(data['data']);
       }

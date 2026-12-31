@@ -12,7 +12,7 @@ import 'package:ecommerce_frontend/features/shope/bloc/shope_state.dart';
 import 'package:ecommerce_frontend/features/shope/view/all-products/all_products_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/grid_layout.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/home_categories.dart';
-import 'package:ecommerce_frontend/features/shope/view/sub_catagory/sub_catagory_page.dart';
+import 'package:ecommerce_frontend/features/shope/view/sub_catagory/sub_category_page.dart';
 import 'package:ecommerce_frontend/features/shope/widgets/header_container.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/home_app_bar.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/search_Container.dart';
@@ -127,22 +127,24 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       ImageSlider(banners: state.banners),
                       SizedBox(height: 15),
-
                       SectionHeader(
                         title: context.l10n.popularProducts,
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => AllProductsPage(),
-                            ),
-                          ).then(
-                            (_) => {
-                              context.read<ShopeBloc>().add(
-                                GetAllProductsEvent(limit: 2),
+                              builder: (_) => AllProductsPage(
+                                title: context.l10n.popularProducts,
                               ),
-                            },
+                            ),
                           );
+                          // .then(
+                          //   (_) => {
+                          //     context.read<ShopeBloc>().add(
+                          //       GetAllProductsEvent(limit: 2),
+                          //     ),
+                          //   },
+                          // );
                         },
                       ),
                       SizedBox(height: 15),

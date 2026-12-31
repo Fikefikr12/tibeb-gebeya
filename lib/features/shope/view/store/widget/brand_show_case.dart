@@ -13,8 +13,9 @@ class BrandShowCase extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 8),
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.black),
+        border: Border.all(color: Colors.grey.shade300),
       ),
       child: Column(
         children: [
@@ -36,8 +37,8 @@ class BrandShowCase extends StatelessWidget {
         height: 100,
         padding: EdgeInsets.all(0),
         margin: EdgeInsets.only(right: 4),
-        backgroundColor: Colors.white10,
-        child: Image(image: AssetImage(image), fit: BoxFit.contain),
+        backgroundColor: Colors.grey.shade100,
+        child: Image(image: AssetImage(image)),
       ),
     );
   }

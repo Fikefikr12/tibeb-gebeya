@@ -5,6 +5,7 @@ import 'package:ecommerce_frontend/features/settings/widgets/language_page.dart'
 import 'package:ecommerce_frontend/features/settings/widgets/setting_menu_tile.dart';
 import 'package:ecommerce_frontend/features/settings/widgets/user_profile_tile.dart';
 import 'package:ecommerce_frontend/features/shope/view/address/address_page.dart';
+import 'package:ecommerce_frontend/features/shope/view/cart/cart_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/loadData/load_data_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/order/order_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/profile/profile_page.dart';
@@ -69,6 +70,12 @@ class SettingsPage extends StatelessWidget {
                     title: "My Cart",
                     subtitle: " Add ,remove products and move to checkout",
                     icon: Icons.shopping_cart,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => CartPage()),
+                      );
+                    },
                   ),
                   SettingMenuTile(
                     title: "My Orders",

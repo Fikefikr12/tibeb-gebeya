@@ -1,13 +1,70 @@
 import 'package:ecommerce_frontend/core/util/common/widgets/product_card_vertical.dart';
 import 'package:ecommerce_frontend/core/util/constants/app.colors.dart';
+import 'package:ecommerce_frontend/data/model/product_model.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_bloc.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_state.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/grid_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class SortableProduct extends StatelessWidget {
+class SortableProduct extends StatefulWidget {
   const SortableProduct({super.key});
+
+  @override
+  State<SortableProduct> createState() => _SortableProductState();
+}
+
+class _SortableProductState extends State<SortableProduct> {
+  String selectedSort = "Name";
+
+  final List<String> sortOptions = [
+    'Name',
+    'Higher Price',
+    'Lower Price',
+    'Sale',
+    'Newest',
+  ];
+
+  List<Product> sortProducts(List<Product> products) {
+    final sortedProducts = List<Product>.from(products);
+
+    switch (selectedSort) {
+      case 'Name':
+        sortedProducts.sort(
+          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+        );
+        break;
+
+      case 'Higher Price':
+        sortedProducts.sort((a, b) => b.displayPrice.compareTo(a.displayPrice));
+        break;
+
+      case 'Lower Price':
+        sortedProducts.sort((a, b) => a.displayPrice.compareTo(b.displayPrice));
+        break;
+
+      case 'Sale':
+        sortedProducts.sort(
+          (a, b) => b.discountPercent.compareTo(a.discountPercent),
+        );
+        break;
+
+      case 'Newest':
+        sortedProducts.sort((a, b) {
+          final dateA = a.createdAt;
+          final dateB = b.createdAt;
+
+          if (dateA == null && dateB == null) return 0;
+          if (dateA == null) return 1;
+          if (dateB == null) return -1;
+
+          return dateB.compareTo(dateA);
+        });
+        break;
+    }
+
+    return sortedProducts;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +78,17 @@ class SortableProduct extends StatelessWidget {
         if (state.products.isEmpty) {
           return Text('No Products Found');
         }
+
+        final products = sortProducts(state.products);
+
         return Column(
           children: [
             DropdownButtonFormField(
+              value: selectedSort,
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.sort_sharp),
+                filled: true,
+                fillColor: Colors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: AppColor.borderPrimary),
@@ -35,30 +98,30 @@ class SortableProduct extends StatelessWidget {
                   borderSide: BorderSide(color: AppColor.borderPrimary),
                 ),
               ),
-              items:
-                  [
-                        'Name',
-                        'Higher Price',
-                        'Lower Price',
-                        'Sale',
-                        'Newest',
-                        'Popularity',
-                      ]
-                      .map(
-                        (option) => DropdownMenuItem(
-                          value: option,
-                          child: Text(option),
-                        ),
-                      )
-                      .toList(),
-              onChanged: (value) {},
+              items: sortOptions
+                  .map(
+                    (option) => DropdownMenuItem<String>(
+                      value: option,
+                      child: Text(
+                        option,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (value) {
+                if (value == null) return;
+
+                setState(() {
+                  selectedSort = value;
+                });
+              },
             ),
             SizedBox(height: 32),
             GridLayout(
-              itemCount: state.products.length,
+              itemCount: products.length,
               itemBuilder: (_, index) {
-                final product = state.products[index];
-                return ProductCardVertical(product: product);
+                return ProductCardVertical(product: products[index]);
               },
             ),
           ],

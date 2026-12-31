@@ -5,8 +5,10 @@ import 'package:ecommerce_frontend/data/model/category.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_bloc.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_event.dart';
 import 'package:ecommerce_frontend/features/shope/bloc/shope_state.dart';
+import 'package:ecommerce_frontend/features/shope/view/all-products/all_products_page.dart';
 import 'package:ecommerce_frontend/features/shope/view/home/widget/grid_layout.dart';
 import 'package:ecommerce_frontend/features/shope/view/store/widget/brand_show_case.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -42,9 +44,9 @@ class _CatagoryTabState extends State<CatagoryTab> {
                   child: BrandShowCase(
                     brand: brand,
                     images: [
-                      "assets/images/onbording/esh2.jpg",
-                      "assets/images/onbording/eb.jpg",
-                      "assets/images/onbording/esh2.jpg",
+                      "assets/images/onbording/esh2.png",
+                      "assets/images/onbording/eb.png",
+                      "assets/images/onbording/earpad.png",
                     ],
                   ),
                 );
@@ -54,7 +56,18 @@ class _CatagoryTabState extends State<CatagoryTab> {
               SizedBox(height: 10),
 
               // product
-              SectionHeader(title: "you might like it ,", onPressed: () {}),
+              SectionHeader(
+                title: "You might like it ,",
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          AllProductsPage(title: widget.category.name),
+                    ),
+                  );
+                },
+              ),
               SizedBox(height: 14),
               GridLayout(
                 itemCount: state.products.length,

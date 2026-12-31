@@ -63,7 +63,8 @@ class CreateUserEvent extends ShopeEvent {
 class UpdateUserEvent extends ShopeEvent {
   final User user;
   final String id;
-  UpdateUserEvent({required this.user, required this.id});
+  final List<XFile>? imageFiles;
+  UpdateUserEvent({required this.user, required this.id, this.imageFiles});
 }
 
 class DeleteUserEvent extends ShopeEvent {
@@ -232,3 +233,14 @@ class CreateOrderEvent extends ShopeEvent {
 }
 
 class GetUserOrdersEvent extends ShopeEvent {}
+
+class LoadSubCategoriesEvent extends ShopeEvent {
+  final String categoryId;
+
+  LoadSubCategoriesEvent(this.categoryId);
+}
+
+class LoadSubCategoryProducts extends ShopeEvent {
+  final String subCategoryId;
+  LoadSubCategoryProducts(this.subCategoryId);
+}
